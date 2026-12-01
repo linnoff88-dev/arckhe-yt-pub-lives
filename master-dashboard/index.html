@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YT-Pub Master Dashboard</title>
@@ -14,7 +15,7 @@
     --accent: #6366f1;
     --accent-hover: #818cf8;
     --green: #22c55e;
-    --yellow: #eab308;
+    --yellow: #6c67bd;
     --red: #ef4444;
     --blue: #3b82f6;
     --orange: #f97316;
@@ -326,6 +327,34 @@
     padding: 0 6px;
   }
   .modal-close:hover { color: var(--text); }
+
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
 </style>
 </head>
 <body>
@@ -426,7 +455,7 @@ async function distribuirImports() {
     if (!data.ok) {
       alert('Erro: ' + (data.error || 'desconhecido'));
     } else if (data.total === 0) {
-      alert('Nenhum MP4 encontrado em:\n' + (data.source || '/home/nmaldaner/projetos/yt-pub-lives/imports/'));
+      alert('Nenhum MP4 encontrado em:\n' + (data.source || '/home/nmaldaner/projetos/arckhe-yt-pub-lives/imports/'));
     } else {
       const linhas = (data.por_instancia || [])
         .filter(i => i.clips > 0)

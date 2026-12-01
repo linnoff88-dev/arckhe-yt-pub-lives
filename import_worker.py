@@ -389,7 +389,7 @@ _INSTANCES_BASE = os.path.dirname(PROJECT_ROOT)
 _INSTANCE_NAMES = [f'yt-pub-lives{i}' for i in range(1, 10)]
 
 # Pasta central de distribuicao (fora das instancias)
-DIST_IMPORTS_DIR = '/home/nmaldaner/projetos/yt-pub-lives/imports'
+DIST_IMPORTS_DIR = '/home/nmaldaner/projetos/arckhe-yt-pub-lives/imports'
 
 
 def _collect_all_mp4s_flat(source_dir=None):
@@ -409,7 +409,7 @@ def _collect_all_mp4s_flat(source_dir=None):
 
 def distribute_imports(config=None):
     """
-    Le MP4s de DIST_IMPORTS_DIR (/home/nmaldaner/projetos/yt-pub-lives/imports/)
+    Le MP4s de DIST_IMPORTS_DIR (/home/nmaldaner/projetos/arckhe-yt-pub-lives/imports/)
     e distribui round-robin para imports/dist_TIMESTAMP/ de cada uma das 7 instancias.
     Cada instancia processa na sua hora (scheduler import_auto ou scan manual).
     Retorna dict: { total, source, por_instancia: [{instancia, clips, ok}] }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lives & Clips Dashboard</title>
@@ -14,7 +15,7 @@
     --accent: #6366f1;
     --accent-hover: #818cf8;
     --green: #22c55e;
-    --yellow: #eab308;
+    --yellow: #6c67bd;
     --red: #ef4444;
     --blue: #3b82f6;
   }
@@ -3096,7 +3097,7 @@ function filterLives() {
       <td>${cortesBadge}${reprocessBtn}${enrichBtn}</td>
       <td>${l.data_corte || l.data_publicacao || '-'}</td>
       <td style="cursor:pointer" onclick="goToClips('${l.video_id}')">${l.qtd_clips || '0'}</td>
-      <td style="cursor:pointer" onclick="goToClips('${l.video_id}')"><span style="color:${parseInt(l.clips_publicados||0) > 0 ? (parseInt(l.clips_publicados||0) >= parseInt(l.qtd_clips||0) ? '#10b981' : '#f59e0b') : 'var(--muted)'}">${l.clips_publicados || '0'}</span></td>
+      <td style="cursor:pointer" onclick="goToClips('${l.video_id}')"><span style="color:${parseInt(l.clips_publicados||0) > 0 ? (parseInt(l.clips_publicados||0) >= parseInt(l.qtd_clips||0) ? '#10b981' : '#6C67BD') : 'var(--muted)'}">${l.clips_publicados || '0'}</span></td>
       <td><span style="cursor:pointer;color:#ef4444;font-size:1.1em" onclick="deleteLiveFiles('${l.video_id}')" title="Deletar arquivos do disco">&#128465;</span></td>
     </tr>`;
   }).join('');

@@ -1,16 +1,16 @@
 # yt-pub-lives2
 
-![yt-pub-lives2 Banner](assets/banner.jpg)
+![yt-pub-lives2 Banner](capa/capa.png)
 
 Pipeline automatizado para cortar lives do YouTube em clips por topico e publicar em outro canal.
 
-**Canal de origem** (lives): [ARCKHÉ TDS](https://www.youtube.com/@linnoff88-devx) (`UC2QbQDyPKuHk93dwo5iq3Sw`)
-**Canal de destino** (clips): [ARCKHÉ TIA](https://www.youtube.com/@ARCKHÉTIA) (`UCavuQHkxBSAZbzRoOm6Gq4g`)
+**Canal de origem** (lives): [ARCKHÉ AI](https://www.youtube.com/@linnoff88-devx) (`UC2QbQDyPKuHk93dwo5iq3Sw`)
+**Canal de destino** (clips): [ARCKHÉ AI TIA](https://www.youtube.com/@InemaTIA) (`UCavuQHkxBSAZbzRoOm6Gq4g`)
 
 ## Fluxo
 
 ```
-YouTube (lives do canal origem) â†’ Transcricao â†’ Analise IA â†’ Corte (FFmpeg) â†’ Thumbnail (IA) â†’ Publicacao (canal destino)
+YouTube (lives do canal origem) → Transcricao → Analise IA → Corte (FFmpeg) → Thumbnail (IA) → Publicacao (canal destino)
 ```
 
 1. **Sincroniza** lives do canal de origem via YouTube Data API
@@ -24,37 +24,37 @@ YouTube (lives do canal origem) â†’ Transcricao â†’ Analise IA â†�
 
 ```
 yt-pub-lives2/
-â”œâ”€â”€ config/                    # Configuracao isolada do projeto
-â”‚   â”œâ”€â”€ .env                   # Variaveis de ambiente (nao vai pro git)
-â”‚   â”œâ”€â”€ client_secret.json     # Credenciais OAuth (nao vai pro git)
-â”‚   â”œâ”€â”€ credentials.enc        # Tokens encriptados (nao vai pro git)
-â”‚   â”œâ”€â”€ .encryption_key        # Chave AES-GCM (nao vai pro git)
-â”‚   â”œâ”€â”€ prompt_cortes.txt      # Prompt IA para analise de topicos
-â”‚   â”œâ”€â”€ prompt_pub.txt         # Prompt IA para refinar titulo/descricao
-â”‚   â””â”€â”€ prompt_thumb.txt       # Prompt IA para gerar thumbnails
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ lives.db               # Banco SQLite local (nao vai pro git)
-â”œâ”€â”€ dashboard/
-â”‚   â”œâ”€â”€ server.py              # Backend API (Python HTTP server)
-â”‚   â””â”€â”€ index.html             # Frontend SPA (vanilla JS)
-â”œâ”€â”€ scripts/
-â”‚   â”œâ”€â”€ yt-auth                # Autenticacao OAuth standalone
-â”‚   â”œâ”€â”€ yt-clip                # Pipeline: transcricao â†’ analise â†’ corte
-â”‚   â”œâ”€â”€ yt-publish             # Upload de video para YouTube
-â”‚   â”œâ”€â”€ yt-thumbnail           # Gera thumbnails com IA
-â”‚   â”œâ”€â”€ setup-db               # Cria banco SQLite (com --import migra do Sheets)
-â”‚   â””â”€â”€ sync-instances         # Sync codigo para outras instancias
-â”œâ”€â”€ systemd/
-â”‚   â”œâ”€â”€ yt-dashboard.service   # Service systemd (porta 8091)
-â”‚   â””â”€â”€ yt-scheduler.service   # Service systemd scheduler
-â”œâ”€â”€ db.py                      # Modulo SQLite (CONFIG, LIVES, PUBLICADOS)
-â”œâ”€â”€ scheduler.py               # Scheduler automatico
-â”œâ”€â”€ docker-compose.yml         # Docker (porta 8091)
-â”œâ”€â”€ Dockerfile
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ setup.sh
-â””â”€â”€ docs/
-    â””â”€â”€ SETUP-CANAL-DESTINO.md # Documentacao completa do setup
+├── config/                    # Configuracao isolada do projeto
+│   ├── .env                   # Variaveis de ambiente (nao vai pro git)
+│   ├── client_secret.json     # Credenciais OAuth (nao vai pro git)
+│   ├── credentials.enc        # Tokens encriptados (nao vai pro git)
+│   ├── .encryption_key        # Chave AES-GCM (nao vai pro git)
+│   ├── prompt_cortes.txt      # Prompt IA para analise de topicos
+│   ├── prompt_pub.txt         # Prompt IA para refinar titulo/descricao
+│   └── prompt_thumb.txt       # Prompt IA para gerar thumbnails
+├── data/
+│   └── lives.db               # Banco SQLite local (nao vai pro git)
+├── dashboard/
+│   ├── server.py              # Backend API (Python HTTP server)
+│   └── index.html             # Frontend SPA (vanilla JS)
+├── scripts/
+│   ├── yt-auth                # Autenticacao OAuth standalone
+│   ├── yt-clip                # Pipeline: transcricao → analise → corte
+│   ├── yt-publish             # Upload de video para YouTube
+│   ├── yt-thumbnail           # Gera thumbnails com IA
+│   ├── setup-db               # Cria banco SQLite (com --import migra do Sheets)
+│   └── sync-instances         # Sync codigo para outras instancias
+├── systemd/
+│   ├── yt-dashboard.service   # Service systemd (porta 8091)
+│   └── yt-scheduler.service   # Service systemd scheduler
+├── db.py                      # Modulo SQLite (CONFIG, LIVES, PUBLICADOS)
+├── scheduler.py               # Scheduler automatico
+├── docker-compose.yml         # Docker (porta 8091)
+├── Dockerfile
+├── requirements.txt
+├── setup.sh
+└── docs/
+    └── SETUP-CANAL-DESTINO.md # Documentacao completa do setup
 ```
 
 ## Requisitos
@@ -80,21 +80,21 @@ Cada instancia precisa de um **projeto Google Cloud proprio** com as seguintes c
 
 1. Acesse [Google Cloud Console](https://console.cloud.google.com) e crie um projeto (ex: `yt-pub-lives6`)
 2. Ative a API: **YouTube Data API v3**
-   - Menu: APIs & Services â†’ Library â†’ YouTube Data API v3 â†’ Enable
+   - Menu: APIs & Services → Library → YouTube Data API v3 → Enable
 3. Configure o **OAuth Consent Screen**:
-   - Menu: APIs & Services â†’ OAuth consent screen
+   - Menu: APIs & Services → OAuth consent screen
    - Tipo: **External**
    - App name: qualquer nome (ex: `yt-pub-lives6`)
    - Scopes: adicione `youtube`, `youtube.upload`
    - Modo: **Testing**
    - Test users: adicione o **email da conta Google dona do canal de destino**
 4. Crie credenciais **OAuth 2.0**:
-   - Menu: APIs & Services â†’ Credentials â†’ Create Credentials â†’ OAuth client ID
+   - Menu: APIs & Services → Credentials → Create Credentials → OAuth client ID
    - Tipo: **Desktop App**
    - Authorized redirect URIs: adicione `http://localhost:8888`
    - Anote o **CLIENT_ID** e **CLIENT_SECRET**
 5. Crie uma **API Key**:
-   - Menu: APIs & Services â†’ Credentials â†’ Create Credentials â†’ API Key
+   - Menu: APIs & Services → Credentials → Create Credentials → API Key
    - Anote a **API_KEY**
 6. **Verifique o telefone** do canal de destino em https://www.youtube.com/verify
    - Necessario para upload de thumbnails personalizadas
@@ -105,7 +105,7 @@ Cada instancia precisa de um **projeto Google Cloud proprio** com as seguintes c
 Crie o arquivo `config/.env` com as credenciais do projeto Google Cloud:
 
 ```env
-# Canal de ORIGEM (de onde vem as lives â€” mesmo para todas as instancias)
+# Canal de ORIGEM (de onde vem as lives — mesmo para todas as instancias)
 YOUTUBE_CHANNEL_ID=UC2QbQDyPKuHk93dwo5iq3Sw
 
 # Canal de DESTINO (credenciais OAuth da conta dona do canal)
@@ -138,42 +138,42 @@ O script:
 
 **Comandos por instancia:**
 ```bash
-# Lives1 (ARCKHÉ TDS)
+# Lives1 (ARCKHÉ AI)
 GWS_CONFIG_DIR=/home/nmaldaner/.config/gws python3 scripts/yt-auth
 
-# Lives2 (ARCKHÉ TIA)
+# Lives2 (ARCKHÉ AI TIA)
 GWS_CONFIG_DIR=/home/nmaldaner/projetos/yt-pub-lives2/config python3 scripts/yt-auth
 
-# Lives3 (ARCKHÉ TDS)
+# Lives3 (ARCKHÉ AI)
 GWS_CONFIG_DIR=/home/nmaldaner/projetos/yt-pub-lives3/config python3 scripts/yt-auth
 
-# Lives4 (ARCKHÉ Tec)
+# Lives4 (ARCKHÉ AI Tec)
 GWS_CONFIG_DIR=/home/nmaldaner/projetos/yt-pub-lives4/config python3 scripts/yt-auth
 
-# Lives5 (ARCKHÉ PROMPTS)
+# Lives5 (ARCKHÉ AI PROMPTS)
 GWS_CONFIG_DIR=/home/nmaldaner/projetos/yt-pub-lives5/config python3 scripts/yt-auth
 
-# Lives6 (ARCKHÉ Robot)
+# Lives6 (ARCKHÉ AI Robot)
 GWS_CONFIG_DIR=/home/nmaldaner/projetos/yt-pub-lives6/config python3 scripts/yt-auth
 ```
 
 **Troubleshooting:**
-- "Access blocked": clique em **Avancado** â†’ **Ir para (nome do app) (nao seguro)** (normal para apps em modo Testing)
-- "Access blocked: app has not completed verification": a conta usada nao esta como test user â€” adicione em **APIs & Services â†’ OAuth consent screen â†’ Test users**
-- "Unable to connect localhost:8888": o script `yt-auth` ja terminou â€” rode novamente e abra o link **enquanto o script esta rodando**
+- "Access blocked": clique em **Avancado** → **Ir para (nome do app) (nao seguro)** (normal para apps em modo Testing)
+- "Access blocked: app has not completed verification": a conta usada nao esta como test user — adicione em **APIs & Services → OAuth consent screen → Test users**
+- "Unable to connect localhost:8888": o script `yt-auth` ja terminou — rode novamente e abra o link **enquanto o script esta rodando**
 - Multiplas contas no browser: use **aba anonima** ou adicione `&login_hint=email@gmail.com` ao link
 
 **Re-autenticacao via Master Dashboard (porta 8090):**
 
 O master dashboard gera a URL OAuth com `redirect_uri=http://localhost:8090/api/auth/callback`. Para que o fluxo funcione, esse URI precisa estar cadastrado no Google Cloud Console do projeto da instancia:
 
-1. Acesse [Google Cloud Console](https://console.cloud.google.com) â†’ selecione o projeto da instancia
-2. APIs & Services â†’ Credentials â†’ clique no OAuth Client ID da instancia
+1. Acesse [Google Cloud Console](https://console.cloud.google.com) → selecione o projeto da instancia
+2. APIs & Services → Credentials → clique no OAuth Client ID da instancia
 3. Em **Authorized redirect URIs**, adicione: `http://localhost:8090/api/auth/callback`
 4. Salve e aguarde ~1 min para propagar
 5. Tente re-autenticar novamente pelo master dashboard
 
-> Sintoma: re-autenticacao pelo master dashboard falha mesmo apos autorizar no Google â€” enquanto outras instancias funcionam. Causa: o `CLIENT_ID` do `.env` nao tem o redirect do master dashboard cadastrado no GCP.
+> Sintoma: re-autenticacao pelo master dashboard falha mesmo apos autorizar no Google — enquanto outras instancias funcionam. Causa: o `CLIENT_ID` do `.env` nao tem o redirect do master dashboard cadastrado no GCP.
 
 ### 4. Banco de Dados (SQLite local)
 
@@ -252,7 +252,7 @@ Ou edite pelo dashboard na aba de configuracao.
 python3 dashboard/server.py [porta]    # padrao: 8091
 ```
 
-Acesse `http://localhost:8091` â€” painel com:
+Acesse `http://localhost:8091` — painel com:
 - Stats clicaveis (total lives, cortadas, pendentes, clips aguardando, publicados)
 - Configuracao de horarios (picker visual 24h)
 - Tabela de lives com filtro por status
@@ -285,12 +285,12 @@ systemctl --user enable --now yt-scheduler5 yt-dashboard5
 
 | Instancia | Porta | Scheduler | Dashboard | Canal Destino | GCP Project |
 |-----------|-------|-----------|-----------|---------------|-------------|
-| lives1 | 8091 | yt-scheduler1 | yt-dashboard1 | ARCKHÉ TDS | gws |
-| lives2 | 8092 | yt-scheduler | yt-dashboard | ARCKHÉ TIA | webyt |
-| lives3 | 8093 | yt-scheduler3 | yt-dashboard3 | ARCKHÉ TDS | yt-pub-lives3 |
-| lives4 | 8094 | yt-scheduler4 | yt-dashboard4 | ARCKHÉ Tec | yt-pub4 |
-| lives5 | 8095 | yt-scheduler5 | yt-dashboard5 | ARCKHÉ PROMPTS | prompts-491620 |
-| lives6 | 8096 | yt-scheduler6 | yt-dashboard6 | ARCKHÉ Robot | ARCKHÉ-robot |
+| lives1 | 8091 | yt-scheduler1 | yt-dashboard1 | ARCKHÉ AI | gws |
+| lives2 | 8092 | yt-scheduler | yt-dashboard | ARCKHÉ AI TIA | webyt |
+| lives3 | 8093 | yt-scheduler3 | yt-dashboard3 | ARCKHÉ AI | yt-pub-lives3 |
+| lives4 | 8094 | yt-scheduler4 | yt-dashboard4 | ARCKHÉ AI Tec | yt-pub4 |
+| lives5 | 8095 | yt-scheduler5 | yt-dashboard5 | ARCKHÉ AI PROMPTS | prompts-491620 |
+| lives6 | 8096 | yt-scheduler6 | yt-dashboard6 | ARCKHÉ AI Robot | arckhe-robot |
 
 **Sync codigo** (lives2 e a fonte):
 ```bash
@@ -330,7 +330,7 @@ yt-publish video.mp4 --title "Titulo" --description "Desc" --privacy unlisted --
 |---|---|---|
 | Config | Global (`~/.config/gws/`) | Local (`./config/`) |
 | Porta | 8090 | 8091 |
-| Canal destino | Mesmo da origem | Diferente (ARCKHÉ TIA) |
+| Canal destino | Mesmo da origem | Diferente (ARCKHÉ AI TIA) |
 | Auth | Via CLI `gws` | Script `yt-auth` standalone |
 | Repositorio | `linnoff88-dev/yt-pub-lives` | `linnoff88-dev/yt-pub-lives2` |
 
@@ -346,8 +346,4 @@ yt-publish video.mp4 --title "Titulo" --description "Desc" --privacy unlisted --
 
 ## Licenca
 
-Uso interno â€” ARCKHÉ TDS (@linnoff88-devx)
-
----
-
-Projeto  - ARCKHÉe
+Uso interno — ARCKHÉ AI (@linnoff88-devx)
