@@ -28,7 +28,7 @@
 [02:34] coisas para vocês aqui.
 [02:39] Bom, olha só,
 [02:42] continuando a colocar conteúdos, né, na
-[02:45] comunidade também aqui no no ARCKHÉ Club.
+[02:45] comunidade também aqui no no ARCKHÉ AI.
 [02:50] Entêo, temos aqui eh os seis pilares
 [02:54] do cloud Code completo,
 [02:57] certo? Eh, tem o agentic aqui e tem um
@@ -475,7 +475,7 @@
 [25:32] relatório, publicou no Git, né? Me
 [25:36] mandou o link de do site, como é que
 [25:39] estaria e ainda disse que ele já botou
-[25:41] no ARCKHÉ Club, na trilha de Vibe Code.
+[25:41] no ARCKHÉ AI, na trilha de Vibe Code.
 [25:45] Certo?
 [25:47] Daí ele me disse, só tem que avisar no
 [25:49] GitHub lá para ativar as páginas se tu
