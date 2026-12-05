@@ -10,7 +10,7 @@ Checklist:
 5) Pense na composicao: espaco para texto, foco visual, alto contraste.
 
 Diretrizes:
-- Estilo: fotorealista com iluminacao cARCKHÉtica, alto contraste
+- Estilo: fotorealista com iluminacao cinematica, alto contraste
 - Cores: vibrantes, contrastantes (neon azul, roxo, laranja, vermelho)
 - Proporcao: 16:9 (1792x1024)
 - A frase curta NAO e o titulo completo, e uma versao impactante de 2-5 palavras
