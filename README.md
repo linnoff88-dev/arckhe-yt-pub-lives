@@ -5,7 +5,7 @@
 Pipeline automatizado para cortar lives do YouTube em clips por topico e publicar em outro canal.
 
 **Canal de origem** (lives): [ARCKHÉ AI](https://www.youtube.com/@linnoff88-devx) (`UC2QbQDyPKuHk93dwo5iq3Sw`)
-**Canal de destino** (clips): [ARCKHÉ AI TIA](https://www.youtube.com/@InemaTIA) (`UCavuQHkxBSAZbzRoOm6Gq4g`)
+**Canal de destino** (clips): [ARCKHÉ AI TIA](https://www.youtube.com/@ARCKHéTIA) (`UCavuQHkxBSAZbzRoOm6Gq4g`)
 
 ## Fluxo
 
